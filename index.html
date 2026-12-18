@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>KADI</title><link href="https://fonts.googleapis.com/css2?family=Bangers&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>KADI · voice-fence build</title><link href="https://fonts.googleapis.com/css2?family=Bangers&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <style>
 :root{--g:#f5c451;--p:#a855f7;--w:clamp(58px,8.2vw,96px)}
@@ -33,7 +33,7 @@ body.t3 #ring{background:none;border-color:transparent;box-shadow:none}
 #hud{position:fixed;top:10px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;z-index:8}
 #hud b{font-size:22px;letter-spacing:.3em;color:var(--g);text-shadow:0 0 16px var(--g)}#hash{font-size:10px;opacity:.5;display:block}
 #info{display:flex;gap:14px;align-items:center;font-size:26px}#pend{color:#ff4d6d;font-weight:900;font-size:18px;text-shadow:0 0 12px #ff4d6d}#info .r{color:#ff4d6d}
-#cog,#mus{background:#0005;border:1px solid #fff3;color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:16px}
+#cog,#mus,#vmic,#vall{background:#0005;border:1px solid #fff3;color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:16px}
 #toast{position:fixed;top:56px;width:100%;text-align:center;z-index:8;font-size:13px;color:#d8c8ff;pointer-events:none}
 #bn{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);font-size:clamp(34px,9vw,110px);font-weight:900;letter-spacing:.06em;white-space:nowrap;opacity:0;pointer-events:none;z-index:20;text-shadow:0 0 30px currentColor,0 0 80px currentColor}
 #kadi{position:fixed;right:3vw;bottom:30vh;z-index:9;display:none;padding:12px 18px;border-radius:30px;border:2px solid #ff9ad5;background:#2a0b25;color:#ff9ad5;font-weight:900;cursor:pointer}
@@ -181,7 +181,7 @@ body.authing{--o1:#07050d00;--o2:#07050d4d}body.authing #hero{opacity:0;pointer-
 #auth{overflow-x:hidden}@media(hover:none){.me .card:hover{translate:0 0}}
 @media(max-width:600px){
  :root{--w:clamp(46px,15vw,64px)}
- #hud{top:8px;left:10px;right:10px}#hud b{font-size:17px;letter-spacing:.2em}#hash{display:none}#info{font-size:20px;gap:8px}#cog,#mus{padding:6px 9px;font-size:14px}
+ #hud{top:8px;left:10px;right:10px}#hud b{font-size:17px;letter-spacing:.2em}#hash{display:none}#info{font-size:20px;gap:8px}#cog,#mus,#vmic,#vall{padding:6px 9px;font-size:14px}
  #mid{--w:clamp(56px,17vw,74px);gap:5vw}#ring{top:48%;width:94vw;height:min(50vh,420px);border-width:8px;border-radius:16px}#ring::after{font-size:56px}
  .av{width:clamp(58px,17vw,84px);border-radius:12px}.av img,.av::after{border-radius:10px}.mood{width:28px;height:28px;font-size:17px;right:-8px;bottom:-8px}
  .nm{font-size:10px;padding:2px 8px;max-width:26vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.oh{--w:clamp(18px,5vw,26px)}
@@ -197,11 +197,19 @@ body.authing{--o1:#07050d00;--o2:#07050d4d}body.authing #hero{opacity:0;pointer-
 @media(max-height:480px) and (orientation:landscape){
  #ring{top:54%;height:52vh;width:min(70vw,720px)}.av{width:clamp(48px,8vw,70px)}#me{--w:clamp(40px,7vw,54px)}.me{padding-top:30px;bottom:1vh}#hud b{font-size:16px}#cap{bottom:10vh}.dgrid{grid-template-columns:1fr 1fr}.big{height:90px}
 }
+
+.av.spk{border-color:#34d399;box-shadow:0 0 0 3px #34d39966,0 0 28px #34d399}.av.mt::before{content:'🔇';position:absolute;left:-8px;top:-8px;z-index:3;font-size:20px;background:#120a22;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;border:2px solid #ff4d6d}
+#vmic.spk{border-color:#34d399;box-shadow:0 0 14px #34d399}.av{cursor:pointer}
+#vg.red{background:radial-gradient(transparent 40%,#ff1a3acc)}
+#bt{display:none;position:fixed;right:2.5vw;top:50%;translate:0 -50%;z-index:13;font:900 clamp(90px,12vw,170px)/1 Cinzel,serif;color:#ff2d4a;text-shadow:0 0 30px #ff2d4a,0 0 80px #ff2d4aaa;pointer-events:none;text-align:center}
+#bt::after{content:'YOUR MOVE!';display:block;font:800 clamp(13px,1.6vw,20px) var(--sf);letter-spacing:.3em;margin-top:6px}
+@media(min-width:601px){.seat{--aw:clamp(96px,11.5vw,160px)}.av{width:var(--aw)}.seat .oh{position:absolute;top:10px}.seat.ohr .oh{left:calc(50% + var(--aw)/2 + 10px)}.seat.ohl .oh{right:calc(50% + var(--aw)/2 + 10px)}}
+@media(max-width:600px){#bt{right:auto;left:50%;translate:-50% 0;top:auto;bottom:25vh;font-size:84px}}
 </style></head><body>
 <canvas id="bg2"></canvas><div id="bgimg"></div><canvas id="t3"></canvas>
 <div id="cam"><div id="game"><div id="ring"><div id="mid"><div id="deck" title="Pick a card"></div><div id="disc"></div></div></div>
 <div id="me" class="me hand"></div></div></div>
-<div id="hud"><div><b>KADI</b><span id="hash"></span></div><div id="info"><span id="dir"></span><span id="tmr" style="font-size:15px"></span><span id="pend"></span><span id="suit"></span></div><div><button id="mus">🎵</button> <button id="cog">⚙</button></div></div>
+<div id="hud"><div><b>KADI</b><span id="hash"></span></div><div id="info"><span id="dir"></span><span id="tmr" style="font-size:15px"></span><span id="pend"></span><span id="suit"></span></div><div><button id="vmic" style="display:none">🎤</button> <button id="vall" style="display:none">🔊</button> <button id="mus">🎵</button> <button id="cog">⚙</button></div></div>
 <div id="toast"></div><div id="cap"></div><div id="sb"></div><div id="vg"></div><div id="lg"></div><div id="qk"><i></i></div><button id="skipi">Skip intro ⏭</button>
 <div id="mp"><div class="mh"><img id="mcov" alt=""><div><b id="mt">Blastr Radio</b><small id="ma">Random songs start with the game</small></div><button id="mpp">▶</button></div>
 <input id="mq" placeholder="Search a song or artist on Blastr…" autocomplete="off"><div id="mr"></div>
@@ -215,7 +223,7 @@ body.authing{--o1:#07050d00;--o2:#07050d4d}body.authing #hero{opacity:0;pointer-
 <div class="r2"><input class="fld" id="sa" type="number" min="13" max="120" placeholder="Age"><select class="fld" id="sg"><option value="">Gender</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select></div>
 <input class="fld" id="su" placeholder="Username" autocomplete="off"><div id="suh"></div><input class="fld" id="se" type="email" placeholder="Email" autocomplete="email"><input class="fld" id="sp" type="password" placeholder="Password (8+ characters)" autocomplete="new-password"><button class="pb" id="sbtn">Create account</button></div>
 <div id="ae"></div><button class="gh" id="guest">Continue as guest · solo only</button></div></div>
-<div id="dash"><div class="dw"><div class="dtop"><div class="chip"><img id="dav" alt=""><b id="dun"></b></div><button class="gh" id="dlo">Log out</button></div>
+<div id="dash"><div class="dw"><div class="dtop"><div class="chip"><img id="dav" alt=""><b id="dun"></b></div><div><button class="gh" id="dset">⚙ Settings</button><button class="gh" id="dlo">Log out</button></div></div>
 <h2 class="dh">Ready to play?</h2>
 <div class="dgrid"><button class="big" id="dsolo"><span>♠</span>Solo<small>Play against the bots</small></button><button class="big mpb2" id="dmp"><span>🌐</span>Multiplayer<small>Match with players worldwide</small></button></div>
 <div class="srch"><input class="fld" id="dq" placeholder="Search players by username"><button id="dqb">Search</button></div><div id="dres" class="lst"></div>
@@ -223,12 +231,12 @@ body.authing{--o1:#07050d00;--o2:#07050d4d}body.authing #hero{opacity:0;pointer-
 <div id="mpc"><div class="ac"><h2>Multiplayer</h2><p class="sub2">Choose your table</p><label>Players</label><div class="sg" id="szs"><button>2</button><button class="on">3</button><button>4</button><button>5</button></div>
 <label>Mode</label><div class="sg" id="mds"><button>Single</button><button>Double</button></div><button class="pb" id="mpgo">Find match</button><button class="gh" id="mpx">Cancel</button></div></div>
 <div id="mm"><h2 id="mh"></h2><div class="rd" id="rd"><i></i><i></i><i></i><b></b><img id="mi" alt=""></div><div id="mtm">00:00</div><p id="mc2"></p><div id="ros"></div><button class="pb" id="mst" style="display:none;width:220px">Start game</button><button class="gh" id="mbk">← Dashboard</button><button class="gh" id="mx">Cancel</button></div>
-<div id="cin"><div id="rack"></div><div id="cfl"></div></div><div id="nt"></div><div id="lt"><h2>The Bag</h2><div id="lts"></div><p id="ltp"></p></div>
+<div id="cin"><div id="rack"></div><div id="cfl"></div></div><div id="nt"></div><div id="bt"></div><div id="lt"><h2>The Bag</h2><div id="lts"></div><p id="ltp"></p></div>
 <div id="set"><div class="panel"><h2>Settings</h2>
 <label>Groq API key (required to start)<input id="key" type="password" placeholder="gsk_..." autocomplete="off"></label>
 <label>Groq model<select id="model"></select></label>
 <label>Supabase URL (multiplayer, coming soon)<input id="sbu" placeholder="https://xxxx.supabase.co"></label>
-<label>Supabase anon key<input id="sbk" type="password" autocomplete="off"></label>
+<label>Supabase anon key<input id="sbk" type="password" autocomplete="off"></label><label>Voice · Daily API key (optional override; the server secret is used if empty)<input id="dk" type="password" autocomplete="off" placeholder="from dashboard.daily.co → Developers"></label><label>Voice fallback · LiveKit URL (optional override)<input id="lu" placeholder="wss://your-project.livekit.cloud"></label><div class="r2"><label>LiveKit API key<input id="lk" type="password" autocomplete="off"></label><label>LiveKit API secret<input id="ls" type="password" autocomplete="off"></label></div>
 <div class="row"><label>Players<select id="n"><option>2<option>3<option>4<option>5</select></label>
 <label>Graphics<select id="gfx"><option value="css">CSS 3D + GSAP<option value="three">+ Three.js table</select></label>
 <label>Speed<select id="spd"><option value=".5">Slow-mo<option value="1">Normal<option value="2">Fast</select></label></div>
@@ -248,7 +256,7 @@ const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}},hc=i=>i?$('#s'+i+' .oh'):$('#me'),nx=(p,sk=0)=>(((p+G.dir*(1+sk))%G.n)+G.n)%G.n;
 // ---------- settings ----------
 const upd=()=>$('#hint').textContent=ok()?'':'Add your Groq API key in ⚙ Settings to unlock the game';$('#model').innerHTML=MODELS.map(m=>`<option>${m}</option>`).join('');
-['key','model','sbu','sbk','n','gfx','spd'].forEach(k=>{const e=$('#'+k);e.value=S[k];e.oninput=()=>{S[k]=['n','spd'].includes(k)?+e.value:e.value;sv();upd();if(k==='gfx')gfx()}});
+['key','model','sbu','sbk','n','gfx','spd','dk','lu','lk','ls'].forEach(k=>{const e=$('#'+k);e.value=S[k]??'';e.oninput=()=>{S[k]=['n','spd'].includes(k)?+e.value:e.value;sv();upd();if(k==='gfx')gfx()}});
 $('#skip').checked=S.skip;$('#skip').onchange=e=>{S.skip=e.target.checked;sv()};upd();
 $('#bgf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#bgimg').style.backgroundImage=`url(${r.result})`;try{localStorage.kadibg=r.result}catch{}};r.readAsDataURL(f)};
 if(localStorage.kadibg)$('#bgimg').style.backgroundImage=`url(${localStorage.kadibg})`;
@@ -277,7 +285,7 @@ function mk(c){const e=document.createElement('div'),red=c.s==='♥'||c.s==='♦
  e.innerHTML=`<div class="cin"><div class="f${red?' r':''}">${c.r==='JK'?'<b class="jk">★<br>JOKER</b>':`<i class="cn">${c.r}<br>${c.s}</i><b class="pip">${c.s}</b><i class="cn bt">${c.r}<br>${c.s}</i>`}</div><div class="b"></div></div><i class="gl"></i>`;
  gsap.set(e.firstChild,{rotateY:180,transformPerspective:900});c.el=e;e._c=c;e.onclick=()=>pick(c);return e}
 const pose=(box,i,n)=>box.id==='me'?{rotation:(i-(n-1)/2)*Math.min(5,30/n),y:Math.abs(i-(n-1)/2)**1.5*2}:{rotation:0,y:0};
-function fan(box,skip){const cs=[...box.children],n=cs.length;if(!n)return;const w=cs[0].offsetWidth,big=box.id==='me',W=big?innerWidth*.92:150,st=Math.min(w*(big?.62:.4),(W-w)/Math.max(n-1,1));
+function fan(box,skip){const cs=[...box.children],n=cs.length;if(!n)return;const w=cs[0].offsetWidth,big=box.id==='me',W=big?innerWidth*.92:(innerWidth<600?150:110),st=Math.min(w*(big?.62:.4),(W-w)/Math.max(n-1,1));
  cs.forEach((e,i)=>{e.style.marginLeft=i?st-w+'px':'0';if(e!==skip)gsap.to(e,{...pose(box,i,n),duration:T(.35)})})}
 function go(el,to,o={}){return new Promise(res=>{const a=el.getBoundingClientRect();el.style.marginLeft='';el.style.zIndex=30;to.append(el);const hand=to.classList.contains('hand');if(hand)fan(to,el);
  gsap.set(el,{x:0,y:0,scale:1,rotation:0});const b=el.getBoundingClientRect(),p=hand?pose(to,[...to.children].indexOf(el),to.children.length):{rotation:o.rot||0,y:0},d=T(o.d||.8),cin=el.firstChild,r0=gsap.getProperty(cin,'rotateY'),gl=el.querySelector('.gl');
@@ -347,7 +355,7 @@ function win(p){G.over=true;G.busy=true;ui();banner(p?G.bots[p-1].n.toUpperCase(
  setTimeout(()=>{if(G.mp){location.reload();return}$('#menu').style.display='flex';$('#go').textContent='PLAY AGAIN'},3800)}
 async function start(){if(!ok()){$('#set').style.display='flex';$('#key').focus();$('#hint').textContent='Enter your Groq API key to start';gsap.fromTo('#key',{x:-8},{x:0,duration:.5,ease:'elastic.out(1,.3)'});return}if(G){sessionStorage.as=1;location.reload();return}
  $('#menu').style.display='none';mGo();const n=S.n;G={n,dir:1,turn:0,pend:0,ask:null,suit:'',top:null,deck:[],disc:[],h:Array.from({length:n},()=>[]),bots:BOTS.slice(0,n-1),over:false,busy:true,kadi:false,sel:[]};
- const PS={1:[[50,-4]],2:[[26,-4],[74,-4]],3:[[9,42],[50,-4],[91,42]],4:[[9,50],[34,-4],[66,-4],[91,50]]}[n-1];for(let i=1;i<n;i++){const b=G.bots[i-1],[x,y]=PS[i-1],s=document.createElement('div');s.className='seat'+(x>60?' r':'');s.id='s'+i;s.style.left=(innerWidth<600?(x<20?17:x>80?83:x):x)+'%';s.style.top=y+'%';
+ const PS={1:[[50,-4]],2:[[26,-4],[74,-4]],3:[[9,42],[50,-4],[91,42]],4:[[9,50],[34,-4],[66,-4],[91,50]]}[n-1];for(let i=1;i<n;i++){const b=G.bots[i-1],[x,y]=PS[i-1],s=document.createElement('div');s.className='seat '+(y<0?(x<50?'ohl':'ohr'):(x<50?'ohr':'ohl'));s.id='s'+i;s.style.left=(innerWidth<600?(x<20?17:x>80?83:x):x)+'%';s.style.top=y+'%';
   s.innerHTML=`<div class="av"><img src="${b.img}" alt=""><i class="mood">${b.e}</i></div><div class="nm">${b.n}</div><div class="oh hand"></div>`;$('#ring').append(s)}
  for(const s of SU)for(const r of RK)G.deck.push({r,s});G.deck.push({r:'JK',s:'🃏'},{r:'JK',s:'🃏'});for(let k=0;k<3;k++)shuf(G.deck);
  try{const hs=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(G.deck.map(c=>c.r+c.s).join())))].map(b=>b.toString(16).padStart(2,'0')).join('');$('#hash').textContent='Deck #'+hs.slice(0,12);$('#hash').title=hs}catch{}
@@ -369,7 +377,7 @@ function intro(){return new Promise(res=>{if(S.skip)return res();const g=$('#gam
  sk.onclick=()=>{tl.kill();gsap.set(av,{opacity:1,rotateY:0,z:0});gsap.to(g,{...home,duration:.5,onComplete:fin})}})}
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#skipi').click()});
 // ---------- Blastr music ----------
-const SBP=[{"url": "https://icpzknawzlrgdbgnpdcj.supabase.co", "key": "sb_publishable_Fv4TAKKoWHC-HVFS44GkdQ_kL75iE1k"}, {"url": "https://oapfpawypuodfvpzdffi.supabase.co", "key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9hcGZwYXd5cHVvZGZ2cHpkZmZpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIwMzk0MDUsImV4cCI6MjA4NzYxNTQwNX0.jrWLCX7pww2C_JzqMz0SMn1dyZ3HsQyVDfGWL2UkcX0"}],au=new Audio(),M={i:0,err:0};au.volume=+(localStorage.kv||.5);
+const SBP=[{"url": "https://icpzknawzlrgdbgnpdcj.supabase.co", "key": "sb_publishable_Fv4TAKKoWHC-HVFS44GkdQ_kL75iE1k"}, {"url": "https://oapfpawypuodfvpzdffi.supabase.co", "key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9hcGZwYXd5cHVvZGZ2cHpkZmZpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIwMzk0MDUsImV4cCI6MjA4NzYxNTQwNX0.jrWLCX7pww2C_JzqMz0SMn1dyZ3HsQyVDfGWL2UkcX0"}],au=new Audio(),M={i:0,err:0};let VOL=+(localStorage.kv||.5),DUCK=0;const applyVol=()=>{au.volume=Math.min(1,VOL*(DUCK?.3:1))};applyVol();
 const bq=async p=>{for(let k=0;k<2;k++){const P=SBP[(M.i+k)%2];try{const r=await fetch(P.url+'/rest/v1/tracks?select=id,title,artist,url,cover_url&'+p,{headers:{apikey:P.key,...(P.key.startsWith('eyJ')?{Authorization:'Bearer '+P.key}:{})},signal:AbortSignal.timeout(7000)}),d=await r.json();if(r.ok&&d.length){M.i=(M.i+k)%2;return d}}catch{}}return[]};
 async function mBlob(u){try{const r=await fetch(u,{signal:AbortSignal.timeout(20000)}),n=+r.headers.get('content-length')||0;if(!r.ok||n>30e6){r.body&&r.body.cancel();return u}const b=await r.blob();if(M.bu)URL.revokeObjectURL(M.bu);return M.bu=URL.createObjectURL(b)}catch{return u}}
 async function mPlay(t,loop){M.cur=t;au.loop=loop;$('#ma').textContent='Loading…';au.src=await mBlob(t.url);$('#mt').textContent=t.title;$('#ma').textContent=t.artist||'';$('#mcov').src=t.cover_url||'';$('#mcov').style.visibility=t.cover_url?'visible':'hidden';$('#mlp').classList.toggle('on',loop);
@@ -379,7 +387,7 @@ au.onerror=()=>{if(++M.err<4)mRandom()};au.onended=()=>{if(!au.loop)mRandom()};a
 let mtm;$('#mq').oninput=e=>{clearTimeout(mtm);const q=e.target.value.trim().replace(/[*,()%]/g,'');if(!q){$('#mr').innerHTML='';return}
  mtm=setTimeout(async()=>{const l=await bq(`or=(title.ilike.*${encodeURIComponent(q)}*,artist.ilike.*${encodeURIComponent(q)}*)&limit=8`),box=$('#mr');box.innerHTML=l.length?'':'<small>No songs found</small>';
   l.forEach(t=>{const r=document.createElement('div');r.className='mr';r.innerHTML='<img alt=""><span></span>';r.firstChild.src=t.cover_url||'';r.lastChild.textContent=t.title+' · '+(t.artist||'');r.onclick=()=>mPlay(t,true);box.append(r)})},350)};
-$('#mus').onclick=()=>$('#mp').classList.toggle('o');$('#mv').value=au.volume;$('#mv').oninput=e=>{au.volume=+e.target.value;localStorage.kv=e.target.value};
+$('#mus').onclick=()=>$('#mp').classList.toggle('o');$('#mv').value=VOL;$('#mv').oninput=e=>{VOL=+e.target.value;localStorage.kv=e.target.value;applyVol()};
 $('#mpp').onclick=()=>au.paused?au.play().then(()=>$('#mpp').textContent='⏸').catch(()=>mRandom()):(au.pause(),$('#mpp').textContent='▶');
 $('#mlp').onclick=()=>{au.loop=!au.loop;$('#mlp').classList.toggle('on',au.loop)};$('#mnx').onclick=mRandom;
 addEventListener('click',()=>{if(M.cur&&au.paused)au.play().catch(()=>0)},{once:true});
@@ -500,7 +508,7 @@ const fxT=m=>{const P=a=>a[rnd(a.length)];if(!m)return'';if(m.ace)return P(['ACE
 const mpDummy=i=>{const c={r:'?',s:''};mk(c);$('#deck').append(c.el);G.h[i].push(c);return go(c.el,hc(i),{up:false})},mpAdd=c=>{G.h[0].push(c);mk(c);$('#deck').append(c.el);return go(c.el,hc(0),{up:true})};
 function mkSeats(bots){const n=bots.length+1,PS={1:[[50,-4]],2:[[26,-4],[74,-4]],3:[[9,42],[50,-4],[91,42]],4:[[9,50],[34,-4],[66,-4],[91,50]]}[n-1];
  $('#ring').querySelectorAll('.seat').forEach(e=>e.remove());['#disc','#deck','#me'].forEach(q=>$(q).innerHTML='');
- bots.forEach((b,k)=>{const [x,y]=PS[k],e=document.createElement('div');e.className='seat'+(x>60?' r':'');e.id='s'+(k+1);e.style.left=(innerWidth<600?(x<20?17:x>80?83:x):x)+'%';e.style.top=y+'%';e.innerHTML=`<div class="av"><img src="${b.img}" alt=""><i class="mood">${b.e}</i></div><div class="nm"></div><div class="oh hand"></div>`;$('#ring').append(e)})}
+ bots.forEach((b,k)=>{const [x,y]=PS[k],e=document.createElement('div');e.className='seat '+(y<0?(x<50?'ohl':'ohr'):(x<50?'ohr':'ohl'));e.id='s'+(k+1);e.style.left=(innerWidth<600?(x<20?17:x>80?83:x):x)+'%';e.style.top=y+'%';e.innerHTML=`<div class="av"><img src="${b.img}" alt=""><i class="mood">${b.e}</i></div><div class="nm"></div><div class="oh hand"></div>`;$('#ring').append(e)})}
 async function mpSyncHand(){const {data}=await SB.from('hands').select('cards').eq('game_id',MG.gid).eq('user_id',ME.id).single();if(!data)return;const ids=new Set(data.cards.map(c=>c.id));
  G.h[0].filter(c=>!ids.has(c.id)).forEach(c=>{G.h[0].splice(G.h[0].indexOf(c),1);c.el.remove()});for(const c of data.cards)if(!G.h[0].some(x=>x.id===c.id)){mpAdd(c);await wait(.25)}fan(hc(0));ui()}
 async function mpFix(){const {data}=await SB.from('game_players').select('user_id,hand_count').eq('game_id',MG.gid);(data||[]).forEach(r=>{const p=MG.ps.findIndex(x=>x.user_id===r.user_id);if(p<0)return;const i=li(p);if(i<1)return;
@@ -510,43 +518,146 @@ function mpPick(c){if(G.over||G.turn||G.busy||!G.h[0].includes(c))return;const s
  if(!legal(c)){toast('That card cannot be played now');gsap.fromTo(c.el,{x:-8},{x:0,duration:.5,ease:'elastic.out(1,.3)'});return}
  sl.push(c);c.el.classList.add('sel');
  if(MG.mode==='double'&&G.h[0].some(x=>x!==c&&x.r===c.r)){const b=$('#qk');b.style.display='block';gsap.fromTo(b.firstChild,{scaleX:1},{scaleX:0,duration:2.5,ease:'none'});toast('QUICK! Tap matching cards to drop them');G.h[0].forEach(x=>x.el.classList.toggle('ok',x.r===c.r));MG.qt=setTimeout(mpSend,2500)}else mpSend()}
-async function mpSend(){clearTimeout(MG.qt);$('#qk').style.display='none';const cs=MG.sel;MG.sel=[];if(!cs.length||G.busy)return;G.busy=true;G.h[0].forEach(x=>x.el.classList.remove('ok'));
- const suit=cs[0].r==='A'?await chooseSuit():undefined,r=await fn('play',{gid:MG.gid,ids:cs.map(c=>c.id),suit});
- if(r.error){cs.forEach(c=>c.el.classList.remove('sel'));toast(r.error);G.busy=G.turn!==0;ui();return}
- const dd=$('#disc');for(const c of cs){G.h[0].splice(G.h[0].indexOf(c),1);c.el.classList.remove('ok','no','sel');G.disc.push(c);go(c.el,dd,{up:true,rot:rnd(24)-12});await wait(.18)}
- while(dd.children.length>6)dd.firstChild.remove();await wait(.4);fan(hc(0));const t=fxT(r.meta);if(t)banner(t,r.meta.pk?'#ff4d6d':'#f5c451');
- for(const c of r.drawn||[]){mpAdd(c);await wait(.25)}G.busy=G.turn!==0;ui()}
-async function mpDraw(){if(G.over||G.turn||G.busy)return;MG.sel.forEach(c=>c.el.classList.remove('sel'));MG.sel=[];clearTimeout(MG.qt);$('#qk').style.display='none';G.busy=true;const r=await fn('draw',{gid:MG.gid});
- if(r.error){toast(r.error);G.busy=G.turn!==0;ui();return}for(const c of r.drawn||[]){mpAdd(c);await wait(.25)}G.busy=G.turn!==0;ui()}
-async function mpMove(m){const p=MG.ps.findIndex(x=>x.user_id===m.user_id),i=p<0?-1:li(p);
- if(m.action==='play'&&i>0){const dd=$('#disc');for(const c of m.cards){const d=G.h[i].pop();if(d&&d.el)d.el.remove();mk(c);hc(i).append(c.el);fan(hc(i));G.disc.push(c);go(c.el,dd,{up:true,rot:rnd(24)-12});await wait(.18)}
-  while(dd.children.length>6)dd.firstChild.remove();await wait(.4);fan(hc(i));const t=fxT(m.meta);if(t)banner(t,m.meta.pk?'#ff4d6d':'#f5c451')}
- else if((m.action==='draw'||m.action==='timeout')&&i>0){if(m.action==='timeout')banner('⏰ '+MG.ps[p].username+' ran out of time!','#ff4d6d');for(let k=0;k<(m.meta.n||1);k++){mpDummy(i);await wait(.25)}}
- else if(m.action==='timeout'&&i===0){banner('⏰ TIME UP! Cards added','#ff4d6d');await mpSyncHand()}
+const PKm={2:2,3:3,JK:5},uidTag=()=>ME.id.slice(0,4)+Date.now().toString(36);
+function mpCalc(cs,suit){const n=MG.n,last=cs[cs.length-1];let sk=0,pk=0,rev=0,dir=G.dir,pend=G.pend,su=G.suit,ace=null;
+ for(const c of cs){pk+=PKm[c.r]||0;if(c.r==='J')sk++;if(c.r==='K'){dir*=-1;rev++;if(n===2)sk++}}
+ if(last.r==='A'){pend=0;su=suit||last.s;ace=su}else{pend+=pk;if(last.r!=='JK')su=last.s}
+ let ask=(last.r==='Q'||last.r==='8')?last.s:null;const left=G.h[0].length-cs.length,win=left===0&&!isPow(last);if(left===0)ask=null;
+ const t=MG.t,turn=(ask&&left)||win?t:(((t+dir*(1+sk))%n)+n)%n;
+ return{turn,dir,pend,ask,suit:su,top:last,ver:MG.ver+1,dl:new Date(Date.now()+45000).toISOString(),meta:{pk,sk,rev,ask,ace,pend}}}
+function applySt(r){const n=MG.n;if(r.ver<MG.ver)return;MG.ver=r.ver;MG.t=r.turn;MG.dl=r.turn_deadline||r.dl;G.dir=r.dir;G.pend=r.pend;G.ask=r.ask;G.suit=r.suit;G.top=r.top;G.turn=(r.turn-MG.me+n)%n;
+ G.busy=G.turn!==0||!!MG.sel.length||!!MG.snd;ui();if(!MG.snd)toast(G.turn?G.bots[G.turn-1].n+' is thinking…':G.pend?'Counter with 2, 3, Joker or Ace · or eat '+G.pend:G.ask?'Answer the question with '+G.ask:'Your turn · tap a card · tap the deck to pick')}
+function applyG(r){const n=MG.n;if(r.status==='finished'){if(!G.over){G.over=true;clearInterval(MG.iv);$('#bt').style.display='none';gsap.killTweensOf('#vg');gsap.to('#vg',{opacity:0,duration:.3});const w=MG.ps.findIndex(x=>x.user_id===r.winner);win(w<0?1:(w-MG.me+n)%n)}return}applySt(r)}
+const bc=p=>{try{MG.ch.send({type:'broadcast',event:'mv',payload:p})}catch(e){}},retry=r=>r.error&&/not your turn|try again/i.test(r.error);
+async function mpSend(){clearTimeout(MG.qt);$('#qk').style.display='none';const cs=MG.sel;MG.sel=[];if(!cs.length||G.busy)return;G.busy=true;MG.snd=1;G.h[0].forEach(x=>x.el.classList.remove('ok'));
+ const suit=cs[0].r==='A'?await chooseSuit():undefined,cid=uidTag(),st=mpCalc(cs,suit),cards=cs.map(c=>({id:c.id,r:c.r,s:c.s})),ids=cards.map(c=>c.id),base=MG.ver;
+ MG.seen.add(cid);bc({u:ME.id,cid,a:'play',cards,st});const req=fn('play',{gid:MG.gid,ids,suit,cid});   // server validates in parallel; the table updates instantly
+ applySt(st);const t=fxT(st.meta);if(t)banner(t,st.meta.pk?'#ff4d6d':'#f5c451');
+ const dd=$('#disc');for(const c of cs){G.h[0].splice(G.h[0].indexOf(c),1);c.el.classList.remove('ok','no','sel');G.disc.push(c);go(c.el,dd,{up:true,rot:rnd(24)-12,d:.5});await wait(.1)}
+ while(dd.children.length>6)dd.firstChild.remove();fan(hc(0));
+ let r=await req;for(let k=0;k<3&&retry(r);k++){await new Promise(x=>setTimeout(x,450));r=await fn('play',{gid:MG.gid,ids,suit,cid})}
+ MG.snd=0;
+ if(r.error){toast(r.error);for(const c of cs){G.disc.splice(G.disc.indexOf(c),1);G.h[0].push(c);go(c.el,hc(0),{up:true,d:.4})}await wait(.45);fan(hc(0));MG.ver=0;const {data:g}=await SB.from('games').select('*').eq('id',MG.gid).single();applyG(g);return}
+ for(const c of r.drawn||[]){mpAdd(c);await wait(.2)}G.busy=G.turn!==0||!!MG.sel.length;ui()}
+async function mpDraw(){if(G.over||G.turn||G.busy)return;MG.sel.forEach(c=>c.el.classList.remove('sel'));MG.sel=[];clearTimeout(MG.qt);$('#qk').style.display='none';G.busy=true;MG.snd=1;
+ const n=G.pend||1,cid=uidTag(),st={turn:(MG.t+G.dir+MG.n*2)%MG.n,dir:G.dir,pend:0,ask:null,suit:G.suit,top:G.top,ver:MG.ver+1,dl:new Date(Date.now()+45000).toISOString()};
+ MG.seen.add(cid);bc({u:ME.id,cid,a:'draw',n,st});applySt(st);
+ let r=await fn('draw',{gid:MG.gid,cid});for(let k=0;k<3&&retry(r);k++){await new Promise(x=>setTimeout(x,450));r=await fn('draw',{gid:MG.gid,cid})}
+ MG.snd=0;if(r.error){toast(r.error);MG.ver=0;const {data:g}=await SB.from('games').select('*').eq('id',MG.gid).single();applyG(g);return}
+ for(const c of r.drawn||[]){mpAdd(c);await wait(.2)}G.busy=G.turn!==0||!!MG.sel.length;ui()}
+async function mpOpp(p){const k=MG.ps.findIndex(x=>x.user_id===p.u),i=k<0?-1:li(k);if(i<1)return;if(p.st)applySt(p.st);
+ const dd=$('#disc');for(const c of p.cards){const d=G.h[i].pop();if(d&&d.el)d.el.remove();mk(c);hc(i).append(c.el);fan(hc(i));G.disc.push(c);go(c.el,dd,{up:true,rot:rnd(24)-12,d:.5});await wait(.1)}
+ while(dd.children.length>6)dd.firstChild.remove();fan(hc(i));const m=p.st?p.st.meta:p.meta,t=fxT(m);if(t)banner(t,m.pk?'#ff4d6d':'#f5c451')}
+async function mpOppDraw(p){const k=MG.ps.findIndex(x=>x.user_id===p.u),i=k<0?-1:li(k);if(i<1)return;if(p.st)applySt(p.st);for(let q=0;q<(p.n||1);q++){mpDummy(i);await wait(.15)}}
+function onBc(p){if(!p||p.u===ME.id||MG.seen.has(p.cid))return;MG.seen.add(p.cid);mq(()=>p.a==='play'?mpOpp(p):mpOppDraw(p))}
+async function mpMove(m){const p=MG.ps.findIndex(x=>x.user_id===m.user_id),i=p<0?-1:li(p),cid=m.meta&&m.meta.cid,dup=cid&&MG.seen.has(cid);if(cid)MG.seen.add(cid);
+ if(!dup){if(m.action==='play'&&i>0)await mpOpp({u:m.user_id,cards:m.cards,meta:m.meta});
+  else if((m.action==='draw'||m.action==='timeout')&&i>0){if(m.action==='timeout')banner('⏰ '+MG.ps[p].username+' ran out of time!','#ff4d6d');for(let k=0;k<(m.meta.n||1);k++){mpDummy(i);await wait(.15)}}}
+ if(m.action==='timeout'&&i===0){banner('⏰ TIME UP! Cards added','#ff4d6d');await mpSyncHand()}
  if(MG.pn===1)await mpFix();ui()}
-function applyG(r){const n=MG.n;MG.dl=r.turn_deadline;G.dir=r.dir;G.pend=r.pend;G.ask=r.ask;G.suit=r.suit;G.top=r.top;G.turn=(r.turn-MG.me+n)%n;
- if(r.status==='finished'&&!G.over){G.over=true;clearInterval(MG.iv);const w=MG.ps.findIndex(x=>x.user_id===r.winner);win(w<0?1:(w-MG.me+n)%n);return}
- G.busy=G.turn!==0||!!MG.sel.length;ui();toast(G.turn?G.bots[G.turn-1].n+' is thinking…':G.pend?'Counter with 2, 3, Joker or Ace · or eat '+G.pend:G.ask?'Answer the question with '+G.ask:'Your turn · tap a card · tap the deck to pick')}
+function beep(f){try{const c=VA.ctx||(VA.ctx=new (window.AudioContext||window.webkitAudioContext)()),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=.07;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.12)}catch(e){}}
 async function lettersFx(loc){const o=$('#lt'),box=$('#lts'),ord=[...loc].sort((a,b)=>a.letter<b.letter?-1:1);box.innerHTML='';o.style.display='flex';
  ord.forEach(p=>{const d=document.createElement('div');d.className='lc';d.innerHTML='<i>?</i><b></b>';d.lastChild.textContent=p.username;d.firstChild.dataset.l=p.letter;box.append(d)});
  $('#ltp').textContent='Everyone draws a letter from the bag…';gsap.from('#lts .lc',{opacity:0,y:40,stagger:.1,duration:.5});await wait(1.4);
  await new Promise(r=>{const tl=gsap.timeline({onComplete:r});[...box.querySelectorAll('i')].forEach((e,k)=>tl.to(e,{rotateY:90,duration:.22,transformPerspective:600},k*.35).call(()=>{e.textContent=e.dataset.l},null,k*.35+.22).to(e,{rotateY:0,duration:.22},k*.35+.22))});
  $('#ltp').textContent='Order of play: '+ord.map(p=>p.letter).join(' → ');await wait(1.6);gsap.to(o,{opacity:0,duration:.5,onComplete:()=>{o.style.display='none';gsap.set(o,{opacity:1})}});await wait(.5)}
-async function mpEnter(gid){if(MG&&MG.gid===gid)return;MG={gid,sel:[],q:Promise.resolve(),pn:0};MG.rdy=new Promise(r=>MG.go=r);
+async function mpEnter(gid){if(MG&&MG.gid===gid)return;MG={gid,sel:[],q:Promise.resolve(),pn:0,seen:new Set(),ver:0,t:0};fn('warm');MG.rdy=new Promise(r=>MG.go=r);
  if(MM){mmStop();if(MM.ch)SB.removeChannel(MM.ch)}['#mm','#dash','#menu','#mpc'].forEach(q=>$(q).style.display='none');mGo();
  const [a,b,c]=await Promise.all([SB.from('games').select('*').eq('id',gid).single(),SB.from('game_players').select('*').eq('game_id',gid),SB.from('hands').select('cards').eq('game_id',gid).eq('user_id',ME.id).single()]),g=a.data,hd=c.data;
  if(!g||!b.data||!hd){note('Could not open the table');setTimeout(()=>location.reload(),1500);return}
  const ps=b.data.sort((x,y)=>x.letter<y.letter?-1:1),{data:pr}=await SB.from('profiles').select('id,username,avatar').in('id',ps.map(p=>p.user_id));
  ps.forEach(p=>Object.assign(p,(pr||[]).find(x=>x.id===p.user_id)||{username:'Player',avatar:0}));
- const n=ps.length,me=ps.findIndex(p=>p.user_id===ME.id),loc=Array.from({length:n},(_,i)=>ps[(me+i)%n]);Object.assign(MG,{n,me,ps,mode:g.mode,dl:g.turn_deadline});S.dbl=g.mode==='double';
+ const n=ps.length,me=ps.findIndex(p=>p.user_id===ME.id),loc=Array.from({length:n},(_,i)=>ps[(me+i)%n]);Object.assign(MG,{n,me,ps,mode:g.mode,dl:g.turn_deadline,ver:g.ver,t:g.turn});S.dbl=g.mode==='double';
  G={n,dir:g.dir,turn:0,pend:g.pend,ask:g.ask,suit:g.suit,top:g.top,deck:[],disc:[],h:Array.from({length:n},()=>[]),bots:loc.slice(1).map(p=>({n:p.username,e:'🙂',img:avs(p.avatar),p:''})),over:false,busy:true,kadi:false,sel:[],mp:true};
  mkSeats(G.bots);
- MG.ch=SB.channel('G'+gid).on('postgres_changes',{event:'UPDATE',schema:'public',table:'games',filter:'id=eq.'+gid},p=>mq(()=>applyG(p.new))).on('postgres_changes',{event:'INSERT',schema:'public',table:'game_moves',filter:'game_id=eq.'+gid},p=>{if(p.new.user_id!==ME.id||p.new.action==='timeout')mq(()=>mpMove(p.new))}).subscribe();
- await lettersFx(loc);await intro();await shuffleFx();
+ MG.ch=SB.channel('G'+gid,{config:{broadcast:{self:false}}}).on('broadcast',{event:'mv'},m=>onBc(m.payload)).on('postgres_changes',{event:'UPDATE',schema:'public',table:'games',filter:'id=eq.'+gid},p=>mq(()=>applyG(p.new))).on('postgres_changes',{event:'INSERT',schema:'public',table:'game_moves',filter:'game_id=eq.'+gid},p=>{if(p.new.user_id!==ME.id||p.new.action==='timeout')mq(()=>mpMove(p.new))}).subscribe();
+ await voiceGate();await lettersFx(loc);await intro();await shuffleFx();
  for(let k=0;k<4;k++)for(let i=0;i<n;i++){if(i)mpDummy(i);else if(hd.cards[k])mpAdd(hd.cards[k]);await wait(.1)}
  await wait(.7);await starter(g.top);G.disc.push(g.top);MG.go();
  const {data:g2}=await SB.from('games').select('*').eq('id',gid).single();applyG(g2);
- MG.iv=setInterval(()=>{if(G.over)return;const r=(Date.parse(MG.dl)-Date.now())/1000;$('#tmr').textContent=MG.dl?'⏱ '+Math.max(0,Math.ceil(r)):'';if(r<-2&&!MG.tk){MG.tk=1;fn('tick',{gid}).then(()=>setTimeout(()=>MG.tk=0,3000))}},500)}
+ MG.iv=setInterval(()=>{if(G.over)return;const r=(Date.parse(MG.dl)-Date.now())/1000,sec=Math.max(0,Math.ceil(r)),hot=r<=20&&r>0&&G.turn===0,bt=$('#bt');$('#tmr').textContent=MG.dl?'⏱ '+sec:'';$('#tmr').style.color=r<=20?'#ff4d6d':'';
+  if(hot){if(bt.style.display!=='block'){bt.style.display='block';$('#vg').classList.add('red');gsap.fromTo('#vg',{opacity:.15},{opacity:.75,duration:.5,yoyo:true,repeat:-1,ease:'sine.inOut'})}
+   if(bt.textContent!=sec){bt.textContent=sec;gsap.fromTo(bt,{scale:1.4},{scale:1,duration:.45,ease:'back.out(3)'});if(sec<=10)beep(sec<=3?1200:880)}}
+  else if(bt.style.display==='block'){bt.style.display='none';gsap.killTweensOf('#vg');gsap.to('#vg',{opacity:0,duration:.3});$('#vg').classList.remove('red')}
+  if(r<-2&&!MG.tk){MG.tk=1;fn('tick',{gid}).then(()=>setTimeout(()=>MG.tk=0,3000))}},500);setInterval(()=>fn('warm'),25000)}
+// ---------- live voice: Daily (default) → LiveKit (fallback) ----------
+const VA={n:{},mute:{},all:false,mic:true,ctx:null,prov:''},ld=u=>new Promise((r,j)=>{const e=document.createElement('script');e.src=u;e.onload=r;e.onerror=j;document.head.append(e)});
+const vn=t=>{console.warn('[voice]',t);(MG&&MG.rdy?MG.rdy:Promise.resolve()).then(()=>note(t))};['click','touchstart','keydown'].forEach(e=>addEventListener(e,()=>{if(VA.ctx&&VA.ctx.state!=='running')VA.ctx.resume().catch(()=>0)},{passive:true}));
+const vHuman=m=>{const m0=m&&(m.errorMsg||m.message)||m;m=typeof m0==='string'?m0:JSON.stringify(m0);
+ if(/NotAllowed|Permission|denied/i.test(m))return '🎤 Microphone blocked – allow it with the 🔒 icon in the address bar. You can still listen.';
+ if(/NotFound|Requested device/i.test(m))return '🎤 No microphone found. You can still listen.';
+ if(/Server unavailable|deployed/i.test(m))return '☁️ The kadi function is not reachable – is it deployed with the latest code?';
+ if(/no voice keys|LIVEKIT_|DAILY_API/i.test(m))return '🔑 Missing voice keys – add LIVEKIT_URL, LIVEKIT_API_KEY and LIVEKIT_API_SECRET in Supabase → Edge Functions → Secrets, then redeploy.';
+ if(/Voice DB error/i.test(m))return '🗄️ Voice database error – check the voice_rooms / voice_sessions tables and policies. ('+m+')';
+ if(/payment-method/i.test(m))return '💳 Daily account has no payment method – use LiveKit.';
+ if(/401|invalid token|unauthor|signature|api key|rejected the key/i.test(m))return '🔑 LiveKit rejected the keys – check LIVEKIT_API_KEY and LIVEKIT_API_SECRET.';
+ if(/429|quota|limit/i.test(m))return '⏳ Voice service limit reached – try again later.';
+ if(/websocket|could not establish|ConnectionError|timeout|network|Failed to fetch|ERR_/i.test(m))return '🌐 Cannot reach the voice server – check LIVEKIT_URL (must start with wss://) and your internet.';
+ return '⚠️ '+m};
+const vlog=(t,bad)=>{console.log('[voice]',t);if(VA.say)VA.say(t,bad);else if(bad)vn(t)};
+async function vMicPerm(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){vlog('🎤 Microphone needs a secure (https) page. You can still listen.',1);return false}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});st.getTracks().forEach(t=>t.stop());vlog('✅ Microphone allowed');return true}catch(e){vlog(vHuman((e.name||'')+' '+(e.message||'')),1);return false}}
+const seatOf=u=>{if(!MG)return null;const p=MG.ps.findIndex(x=>x.user_id===u);if(p<0)return null;const i=li(p);return i?$('#s'+i+' .av'):null};
+function vSpeak(u,on){const a=seatOf(u);if(a)a.classList.toggle('spk',on);if(u===ME.id)$('#vmic').classList.toggle('spk',on&&VA.mic)}
+function vApply(){let live=0;for(const u in VA.n){const on=!VA.all&&!VA.mute[u];VA.n[u].g.gain.value=on?1.8:0;if(on)live++}DUCK=live>0;applyVol();MG.ps.forEach(p=>{const a=seatOf(p.user_id);if(a)a.classList.toggle('mt',!!(VA.all||VA.mute[p.user_id]))})}
+function vAttach(u,track){vDetach(u);if(!VA.ctx)VA.ctx=new (window.AudioContext||window.webkitAudioContext)();VA.ctx.resume();const ms=new MediaStream([track]),src=VA.ctx.createMediaStreamSource(ms),g=VA.ctx.createGain(),a=new Audio();
+ a.srcObject=ms;a.muted=true;a.play().catch(()=>0);src.connect(g);g.connect(VA.ctx.destination);VA.n[u]={g,a,src};vApply()}
+function vDetach(u){const x=VA.n[u];if(x){try{x.src.disconnect();x.g.disconnect()}catch(e){}x.a.srcObject=null;delete VA.n[u];vApply()}}
+function vMic(on){try{if(VA.dc)VA.dc.setLocalAudio(on);if(VA.lk)VA.lk.localParticipant.setMicrophoneEnabled(on)}catch(e){}}
+async function joinDaily(r){if(!window.Daily)await ld('https://cdn.jsdelivr.net/npm/@daily-co/daily-js@0.70.0/dist/daily.min.js');
+ const mkc=a=>Daily.createCallObject({audioSource:a,videoSource:false,subscribeToTracksAutomatically:true}),wire=d=>d.on('track-started',e=>{if(e.track.kind==='audio'&&!e.participant.local)vAttach(e.participant.user_name,e.track)})
+  .on('track-stopped',e=>{if(e.track.kind==='audio'&&!e.participant.local)vDetach(e.participant.user_name)}).on('participant-left',e=>vDetach(e.participant.user_name)).on('camera-error',()=>vlog('🎤 Microphone blocked – you can still listen.',1))
+  .on('remote-participants-audio-level',e=>{const ps=d.participants();for(const sid in e.participantsAudioLevel){const u=ps[sid]&&ps[sid].user_name;if(u)vSpeak(u,e.participantsAudioLevel[sid]>.03)}}).on('local-audio-level',e=>vSpeak(ME.id,e.audioLevel>.03));
+ let dc=mkc(true);VA.dc=dc;wire(dc);const o={url:r.url,token:r.token,startVideoOff:true};
+ try{await dc.join(o)}catch(e){try{dc.destroy()}catch(x){}dc=mkc(false);VA.dc=dc;wire(dc);await dc.join(o)}
+ dc.startRemoteParticipantsAudioLevelObserver(200);dc.startLocalAudioLevelObserver(200);VA.prov='daily'}
+async function joinLk(r){if(!window.LivekitClient)await ld('https://cdn.jsdelivr.net/npm/livekit-client@2.5.7/dist/livekit-client.umd.min.js');const L=LivekitClient,room=new L.Room();VA.lk=room;
+ room.on(L.RoomEvent.TrackSubscribed,(t,p,pa)=>{if(t.kind==='audio')vAttach(pa.identity,t.mediaStreamTrack)}).on(L.RoomEvent.TrackUnsubscribed,(t,p,pa)=>{if(t.kind==='audio')vDetach(pa.identity)})
+  .on(L.RoomEvent.ParticipantDisconnected,pa=>vDetach(pa.identity)).on(L.RoomEvent.ActiveSpeakersChanged,sp=>{const on=new Set(sp.map(x=>x.identity));MG.ps.forEach(p=>vSpeak(p.user_id,on.has(p.user_id)))});
+ await room.connect(r.url,r.token);try{await room.localParticipant.setMicrophoneEnabled(true)}catch(e){vlog(vHuman(e),1)}VA.prov='livekit'}
+async function vLeave(){try{if(VA.dc){await VA.dc.leave();VA.dc.destroy()}}catch(e){}try{if(VA.lk)VA.lk.disconnect()}catch(e){}VA.dc=VA.lk=null;for(const u in VA.n)vDetach(u)}
+async function vJoin(r,keys){await vLeave();try{r.provider==='daily'?await joinDaily(r):await joinLk(r);if(MG.vskip){await vLeave();return false}vMic(VA.mic);vlog('✅ Connected to '+(r.provider==='livekit'?'LiveKit':'Daily')+' voice');return true}catch(e){
+ console.warn(e);vlog(vHuman(e),1);if(MG.fb||MG.vskip)return false;
+ MG.fb=1;vlog('Trying the other voice provider…');const x=await fn('voice',{gid:MG.gid,fallback:true,livekit:keys.livekit,daily:keys.daily});
+ if(x.error){vlog(vHuman(x.error),1);return false}
+ const {data:s2}=await SB.from('voice_sessions').select('*').eq('game_id',MG.gid).eq('user_id',ME.id).maybeSingle();
+ return s2?vJoin(s2,keys):false}}
+async function voiceStart(){if(MG.voice)return !!VA.ok;MG.voice=1;VA.ok=false;const keys={daily:S.dk?{key:S.dk}:undefined,livekit:S.lu&&S.lk&&S.ls?{url:S.lu,key:S.lk,secret:S.ls}:undefined};
+ $('#vmic').style.display=$('#vall').style.display='inline-block';
+ vlog('Checking microphone…');await vMicPerm();if(MG.vskip)return false;
+ vlog('Setting up the voice room…');const sv=await fn('voice',{gid:MG.gid,...keys});if(MG.vskip)return false;
+ if(sv.error){vlog(vHuman(sv.error),1);return false}
+ let t0=Date.now(),row=null;while(!G.over&&!row&&!MG.vskip&&Date.now()-t0<15000){const {data}=await SB.from('voice_sessions').select('*').eq('game_id',MG.gid).eq('user_id',ME.id).maybeSingle();if(data)row=data;else await new Promise(r=>setTimeout(r,800))}
+ if(MG.vskip)return false;
+ if(!row){vlog('No voice session was created. Redeploy the kadi function and check the voice_sessions table and policy.',1);return false}
+ vlog('Connecting to '+(row.provider==='livekit'?'LiveKit':'Daily')+'…');
+ VA.ok=await vJoin(row,keys);
+ if(!MG.vi)MG.vi=setInterval(async()=>{if(G.over||MG.vskip){clearInterval(MG.vi);return}const {data:v}=await SB.from('voice_rooms').select('provider').eq('game_id',MG.gid).maybeSingle();
+  if(v&&VA.prov&&v.provider!==VA.prov){const {data:s2}=await SB.from('voice_sessions').select('*').eq('game_id',MG.gid).eq('user_id',ME.id).maybeSingle();if(s2)await vJoin(s2,keys)}},4000);
+ return VA.ok}
+// ---------- voice fence: shown after matching, before the table opens ----------
+function voiceGate(){return new Promise(res=>{
+ const o=document.createElement('div'),B='border:0;border-radius:10px;padding:11px 14px;font:700 14px system-ui,sans-serif;cursor:pointer;color:#fff;';
+ o.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(6,8,14,.94);padding:16px;';
+ o.innerHTML='<div style="width:min(430px,100%);background:#141a2a;border:1px solid #3a4666;border-radius:16px;padding:18px;color:#fff;font-family:system-ui,sans-serif"><div style="font:26px Bangers,cursive;letter-spacing:1px">🎙️ VOICE CHAT</div><div style="font-size:12px;color:#9aa6c4;margin-top:2px">Allow the microphone so you can talk with the other players.</div><div id="vgl" style="margin:12px 0;font-size:13px;line-height:1.55;height:170px;overflow:auto;background:#0b0f1a;border-radius:8px;padding:8px"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="vgs" style="'+B+'background:#3b4358;flex:1">Skip – no audio</button><button id="vgr" style="'+B+'background:#c27a12;display:none">Retry</button><button id="vgg" disabled style="'+B+'background:#2d7ff9;flex:1;opacity:.5">Connecting…</button></div></div>';
+ document.body.append(o);
+ const L=o.querySelector('#vgl'),bs=o.querySelector('#vgs'),br=o.querySelector('#vgr'),bg=o.querySelector('#vgg'),hideV=()=>{$('#vmic').style.display=$('#vall').style.display='none'};
+ VA.say=(t,bad)=>{const d=document.createElement('div');d.textContent=t;d.style.color=bad?'#ff8a8a':/^✅/.test(t)?'#6ee7a0':'#dfe6f7';L.append(d);L.scrollTop=1e9};
+ const fin=()=>{VA.say=null;o.remove();res()};
+ bs.onclick=()=>{MG.vskip=1;vLeave();hideV();fin()};
+ bg.onclick=fin;
+ const run=async()=>{br.style.display='none';bg.disabled=true;bg.style.opacity=.5;bg.textContent='Connecting…';
+  const ok=await voiceStart();if(MG.vskip||!o.isConnected)return;
+  bg.disabled=false;bg.style.opacity=1;
+  if(ok){bg.textContent='Enter table';setTimeout(()=>{if(o.isConnected)fin()},3000)}
+  else{bg.textContent='Continue without audio';br.style.display='';hideV()}};
+ br.onclick=()=>{MG.voice=0;MG.fb=0;L.innerHTML='';run()};
+ setTimeout(()=>{if(o.isConnected)fin()},30000);   // never hold a player longer than 30s (turn timer is running)
+ run()})}
+$('#vmic').onclick=()=>{VA.mic=!VA.mic;$('#vmic').textContent=VA.mic?'🎤':'🔇';vMic(VA.mic)};
+$('#vall').onclick=()=>{VA.all=!VA.all;$('#vall').textContent=VA.all?'🔕':'🔊';if(MG)vApply();note(VA.all?'All players muted':'Players unmuted')};
+$('#ring').addEventListener('click',e=>{const a=e.target.closest('.av'),st=a&&a.closest('.seat');if(!st||!MG||!G||!G.mp)return;const p=MG.ps[(MG.me+ +st.id.slice(1))%MG.n];VA.mute[p.user_id]=!VA.mute[p.user_id];vApply();note((VA.mute[p.user_id]?'Muted ':'Unmuted ')+p.username)});
+$('#dset').onclick=()=>$('#set').style.display='flex';
 boot();
 if(sessionStorage.as){sessionStorage.removeItem('as');if(ok())MP.then(start)}
 </script></body></html>
