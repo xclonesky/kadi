@@ -1,5 +1,11 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>KADI · live build</title><link href="https://fonts.googleapis.com/css2?family=Bangers&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07050d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script>
+(function(){try{localStorage.setItem('_t','1');localStorage.removeItem('_t')}catch(e){var m={},st={getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}},key:function(i){return Object.keys(m)[i]||null},get length(){return Object.keys(m).length}};try{Object.defineProperty(window,'localStorage',{value:st,configurable:true})}catch(x){}}
+try{sessionStorage.setItem('_t','1')}catch(e){var q={};try{Object.defineProperty(window,'sessionStorage',{value:{getItem:function(k){return k in q?q[k]:null},setItem:function(k,v){q[k]=String(v)},removeItem:function(k){delete q[k]}},configurable:true})}catch(x){}}
+window.LITE=innerWidth<700||(navigator.hardwareConcurrency||8)<=4;document.documentElement.classList.toggle('lite',window.LITE);
+addEventListener('error',function(e){var t=e.target,m;if(t&&t!==window){if(t.tagName!=='SCRIPT')return;m='could not load '+(t.src||'').split('/')[2]}else m=(e.message||'error')+(e.lineno?' (line '+e.lineno+')':'');if(window.__eo)return;window.__eo=1;setTimeout(function(){var d=document.createElement('div');d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#3a0b16f2;color:#fff;font:12px system-ui;padding:10px 12px;border-radius:12px;border:1px solid #ff4d6d';d.textContent='⚠ KADI problem: '+m+' · tap to reload';d.onclick=function(){location.reload()};document.body.append(d)},60)},true)})();
+</script>
+<title>KADI · live build</title><link href="https://fonts.googleapis.com/css2?family=Bangers&family=Cinzel:wght@700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+
 <style>
 :root{--g:#f5c451;--p:#a855f7;--w:clamp(58px,8.2vw,96px)}
 *{box-sizing:border-box;margin:0;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -235,6 +241,14 @@ body.mpm #mid{z-index:9}body.mpm .seat{z-index:3}
 /* start-button pulse without repainting shadows */
 @keyframes pu{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}#go{position:relative}#go::after{content:'';position:absolute;inset:0;border-radius:inherit;border:2px solid var(--g);animation:ring 1.8s ease-out infinite;pointer-events:none}@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.3,1.7);opacity:0}}
 @media(max-width:860px){.dlay{grid-template-columns:1fr}}@media(max-width:560px){.dgrid{grid-template-columns:1fr 1fr}.big{height:118px;font-size:17px;padding:14px}.bi{width:38px;height:38px;top:12px;right:12px}}
+html,body{height:100%;height:100dvh;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
+.card{transition:translate .12s}
+html.lite #disc{filter:none}html.lite #bgimg{mix-blend-mode:normal}html.lite .card{box-shadow:none}
+@media(max-width:600px){input,select,textarea{font-size:16px!important}
+ #hud{top:calc(8px + env(safe-area-inset-top,0px))}.me{bottom:calc(1.5vh + env(safe-area-inset-bottom,0px))}
+ #skipi{bottom:calc(10px + env(safe-area-inset-bottom,0px))}#kadi{margin-bottom:env(safe-area-inset-bottom,0px)}
+ #rmo{bottom:calc(10px + env(safe-area-inset-bottom,0px))!important}}
+@media(max-height:480px) and (orientation:landscape){#hud{top:4px}.me{bottom:calc(.5vh + env(safe-area-inset-bottom,0px))}}
 </style></head><body>
 <canvas id="bg2"></canvas><div id="bgimg"></div><canvas id="t3"></canvas>
 <div id="cam"><div id="game"><div id="ring"><div id="mid"><div id="deck" title="Pick a card"></div><div id="disc"></div></div></div>
@@ -284,6 +298,8 @@ body.mpm #mid{z-index:9}body.mpm .seat{z-index:3}
 <label class="ck"><input id="skip" type="checkbox"> Skip animations</label>
 <label>Background image<input id="bgf" type="file" accept="image/*"></label>
 <button id="sv">Save &amp; close</button></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script>window.gsap||document.write('<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"><\/script>')</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
 <script>
 const $=s=>document.querySelector(s),SU=['♠','♥','♦','♣'],RK='A,2,3,4,5,6,7,8,9,10,J,Q,K'.split(','),PK={2:2,3:3,JK:5},POW=new Set('2,3,JK,J,K,Q,8,A'.split(','));
 const MODELS=['openai/gpt-oss-20b','openai/gpt-oss-120b','qwen/qwen3.8-27b','allam-2-7b'];
@@ -291,7 +307,7 @@ const BOTS=[{n:'Kamau',e:'😎',img:'data:image/webp;base64,UklGRvRwAABXRUJQVlA4
 const LN={hit:['Wueh! 😤','Mara ya ngapi hii?!','Aaah, mnaniona vibaya!'],pk:['Beba hizo! 😈','Eat up, bro! 🍽️','Chew on that! 😈'],lose:['Next time… 😭','Umeniwin, sawa.'],win:['Kadi imeisha! 🥳','Easy money 😎'],kadi:['NIKO KADI! 🔥','Niko kadi, tetemekeni!'],jump:['Ruka! 😏','Skipped you! 😜'],kick:['Rudi nyuma! 🔄','Kickback! 😜'],draw:['Hmm… 🤔','Sina kitu 😅'],react:['Ouch! 😮','Wah, hiyo ni kali!']};
 const EV={hit:'you had to pick up penalty cards',pk:'you made someone pick up penalty cards',lose:'you lost the game',win:'you won the game',kadi:'you called Niko Kadi with one card left',jump:'you jumped the next player',kick:'you played a kickback',draw:'you had no playable card and drew',react:'the human player just played a power card'};
 const MOOD={hit:'😤',pk:'😈',lose:'😭',win:'🥳',kadi:'😈',jump:'😏',kick:'😜',draw:'🤔',react:'😮'};
-let S={key:'',model:MODELS[0],sbu:'',sbk:'',n:3,gfx:'css',spd:1,skip:false,...JSON.parse(localStorage.kadi||'{}')},G=null,lastT=0,T3=0;
+let S={key:'',model:MODELS[0],sbu:'',sbk:'',n:3,gfx:'css',spd:1,skip:false,...(()=>{try{return JSON.parse(localStorage.kadi||'{}')}catch(e){return{}}})()},G=null,lastT=0,T3=0;
 const sv=()=>localStorage.kadi=JSON.stringify(S),ok=()=>/^gsk_\S{10,}$/.test(S.key.trim()),T=d=>S.skip?.02:d/S.spd/(window.FF||1),wait=s=>new Promise(r=>setTimeout(r,T(s)*1000));
 const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n},toast=t=>$('#toast').textContent=t;
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}},hc=i=>i?$('#s'+i+' .oh'):$('#me'),nx=(p,sk=0)=>(((p+G.dir*(1+sk))%G.n)+G.n)%G.n;
@@ -324,19 +340,19 @@ if(S.gfx==='three')gfx();
 // ---------- cards & animation ----------
 function mk(c){const e=document.createElement('div'),red=c.s==='♥'||c.s==='♦';e.className='card';
  e.innerHTML=`<div class="cin"><div class="f${red?' r':''}">${c.r==='JK'?'<b class="jk">★<br>JOKER</b>':`<i class="cn">${c.r}<br>${c.s}</i><b class="pip">${c.s}</b><i class="cn bt">${c.r}<br>${c.s}</i>`}</div><div class="b"></div></div><i class="gl"></i>`;
- gsap.set(e.firstChild,{rotateY:180,transformPerspective:900});c.el=e;e._c=c;e.onclick=()=>pick(c);return e}
+ gsap.set(e.firstChild,{rotateY:180,transformPerspective:900});c.el=e;e._c=c;e.onpointerdown=ev=>{if(ev.button>0)return;ev.preventDefault();pick(c)};return e}
 const pose=(box,i,n)=>box.id==='me'?{rotation:(i-(n-1)/2)*Math.min(5,30/n),y:Math.abs(i-(n-1)/2)**1.5*2}:{rotation:0,y:0};
 function fan(box,skip){const cs=[...box.children],n=cs.length;box.dataset.n=n;if(!n)return;const w=cs[0].offsetWidth,big=box.id==='me',W=big?innerWidth*.92:(innerWidth<600?150:110),st=Math.min(w*(big?.62:.4),(W-w)/Math.max(n-1,1));
- cs.forEach((e,i)=>{e.style.marginLeft=!i?'0':(big?st-w+'px':(i>=n-4?w*.24-w+'px':-w+'px'));if(e!==skip)gsap.to(e,{...pose(box,i,n),duration:T(.35)})})}
+ cs.forEach((e,i)=>{e.style.marginLeft=!i?'0':(big?st-w+'px':(i>=n-4?w*.24-w+'px':-w+'px'));if(e!==skip)gsap.to(e,{...pose(box,i,n),duration:T(G&&G.mp?.18:.35)})})}
 function go(el,to,o={}){return new Promise(res=>{const a=el.getBoundingClientRect();el.style.marginLeft='';el.style.zIndex=30;to.append(el);const hand=to.classList.contains('hand');if(hand)fan(to,el);
- gsap.set(el,{x:0,y:0,scale:1,rotation:0});const b=el.getBoundingClientRect(),p=hand?pose(to,[...to.children].indexOf(el),to.children.length):{rotation:o.rot||0,y:0},d=T(o.d||.7),cin=el.firstChild,r0=gsap.getProperty(cin,'rotateY'),gl=el.querySelector('.gl');
+ gsap.set(el,{x:0,y:0,scale:1,rotation:0});const b=el.getBoundingClientRect(),p=hand?pose(to,[...to.children].indexOf(el),to.children.length):{rotation:o.rot||0,y:0},d=T(o.d||.7)*(G&&G.mp&&MG&&MG.ok?.5:1),cin=el.firstChild,r0=gsap.getProperty(cin,'rotateY'),gl=el.querySelector('.gl');
  gsap.set(el,{x:a.x+a.width/2-b.x-b.width/2,y:a.y+a.height/2-b.y-b.height/2,scale:a.width/b.width,rotation:rnd(30)-15});
  gsap.to(el,{x:0,duration:d,ease:'power3.out'});gsap.to(el,{y:p.y,duration:d,ease:'power2.inOut'});
  gsap.to(el,{scale:1,rotation:p.rotation,duration:d,ease:'power2.out',onComplete:()=>{el.style.zIndex='';if(to.id==='disc')land();gsap.fromTo(el,{scale:1.14},{scale:1,duration:T(.3),ease:'back.out(3)'});res()}});
  gsap.fromTo(cin,{rotateY:r0,rotateX:-35},{rotateY:o.up===undefined?r0:o.up?0:180,rotateX:0,duration:d,ease:'power2.inOut'});gsap.fromTo(cin,{z:0},{z:220,duration:d/2,yoyo:true,repeat:1,ease:'sine.inOut'});
  gsap.fromTo(gl,{opacity:1},{opacity:0,duration:d*1.1})})}
 function land(){const s=document.createElement('i');s.className='shock';$('#mid').append(s);gsap.fromTo(s,{scale:.6,opacity:.9},{scale:2.6,opacity:0,duration:.7,ease:'expo.out',onComplete:()=>s.remove()})}
-function sparks(el,n=18){const r=el.getBoundingClientRect(),cx=r.x+r.width/2,cy=r.y+r.height/2;for(let i=0;i<n;i++){const e=document.createElement('i');e.className='sp2';e.style.cssText=`left:${cx}px;top:${cy}px`;document.body.append(e);const a=Math.random()*6.28,d=70+Math.random()*130;gsap.to(e,{x:Math.cos(a)*d,y:Math.sin(a)*d,scale:0,opacity:0,duration:T(.7+Math.random()*.4),ease:'power3.out',onComplete:()=>e.remove()})}}
+function sparks(el,n=18){if(window.LITE)n=Math.ceil(n/2);const r=el.getBoundingClientRect(),cx=r.x+r.width/2,cy=r.y+r.height/2;for(let i=0;i<n;i++){const e=document.createElement('i');e.className='sp2';e.style.cssText=`left:${cx}px;top:${cy}px`;document.body.append(e);const a=Math.random()*6.28,d=70+Math.random()*130;gsap.to(e,{x:Math.cos(a)*d,y:Math.sin(a)*d,scale:0,opacity:0,duration:T(.7+Math.random()*.4),ease:'power3.out',onComplete:()=>e.remove()})}}
 function snd(k){try{const c=VA.ctx||(VA.ctx=new (window.AudioContext||window.webkitAudioContext)());if(c.state!=='running')c.resume();const t=c.currentTime,L=k==='riffle'?.55:.09,bf=c.createBuffer(1,c.sampleRate*L,c.sampleRate),d=bf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
  const o=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();o.buffer=bf;f.type='bandpass';f.frequency.setValueAtTime(k==='riffle'?1400:2600,t);if(k==='riffle')f.frequency.linearRampToValueAtTime(4200,t+L);g.gain.value=k==='riffle'?.22:.3;o.connect(f);f.connect(g);g.connect(c.destination);o.start(t)}catch(e){}}
 async function shuffleFxCSS(){const d=$('#deck'),g=$('#game'),els=[],N=30,h=i=>i%2?1:-1;toast('Shuffling…');
@@ -392,7 +408,7 @@ function drawTo(i){if(!G.deck.length&&G.disc.length>1)reshuf();const c=G.deck.po
 async function drawN(p,k){for(let i=0;i<k;i++){drawTo(p);await wait(.25)}await wait(.4);ui()}
 function clearSel(){}
 function pick(c){if(!G||G.over||!G.h[0].includes(c))return;if(G.mp)return mpPick(c);if(G.q)return G.q(c);if(G.turn||G.busy)return;if(!legal(c)){toast('That card cannot be played now');gsap.fromTo(c.el,{x:-8},{x:0,duration:.5,ease:'elastic.out(1,.3)'});return}G.busy=true;play(0,[c])}
-$('#deck').onclick=async()=>{if(!G||G.over||G.turn||G.busy)return;if(G.mp)return mpDraw();G.busy=true;clearSel();const k=G.pend||1;await drawN(0,k);G.pend=0;G.ask=null;G.turn=nx(0);nextTurn()};
+$('#deck').onpointerdown=async ev=>{if(ev.button>0)return;if(!G||G.over||G.turn||G.busy)return;if(G.mp)return mpDraw();G.busy=true;clearSel();const k=G.pend||1;await drawN(0,k);G.pend=0;G.ask=null;G.turn=nx(0);nextTurn()};
 $('#kadi').onclick=()=>{if(G.kadi)return;G.kadi=true;$('#kadi').classList.add('on');banner('NIKO KADI!','#ff9ad5');talk(1+rnd(G.n-1),'react')};
 async function play(p,cs){const h=G.h[p];G.ask=null;
  const put=async c=>{h.splice(h.indexOf(c),1);G.disc.push(c);c.el.classList.remove('ok','no','sel');go(c.el,$('#disc'),{up:true,rot:rnd(24)-12});await wait(.16)};
@@ -468,8 +484,8 @@ function bubble(p,t){let e=$('#sb'+p);if(!e){e=document.createElement('div');e.i
 const mGo=()=>{if(M.cur&&au.src)au.play().then(()=>setIc('#mpp','pause')).catch(()=>mRandom());else mRandom()};
 const MP=(async()=>{const go=$('#go');au.preload='auto';
  try{let l=await bq('title=ilike.*swim*&artist=ilike.*bts*&limit=1');if(!l.length)l=await bq('title=ilike.*swim*&limit=1');
-  if(l.length){const t=l[0];M.cur=t;au.loop=false;au.src=await mBlob(t.url);$('#mt').textContent=t.title;$('#ma').textContent=t.artist||'';$('#mcov').src=t.cover_url||'';$('#mcov').style.visibility=t.cover_url?'visible':'hidden';
-   await new Promise(r=>{au.addEventListener('canplaythrough',r,{once:true});au.addEventListener('error',r,{once:true});setTimeout(r,15000)})}}catch{}
+  if(l.length){const t=l[0];M.cur=t;au.loop=false;au.src=await Promise.race([mBlob(t.url),new Promise(r=>setTimeout(()=>r(t.url),LITE?3500:7000))]);$('#mt').textContent=t.title;$('#ma').textContent=t.artist||'';$('#mcov').src=t.cover_url||'';$('#mcov').style.visibility=t.cover_url?'visible':'hidden';
+   await new Promise(r=>{au.addEventListener('canplaythrough',r,{once:true});au.addEventListener('error',r,{once:true});setTimeout(r,LITE?2500:7000)})}}catch{}
  go.disabled=false;go.textContent='START GAME'})();
 
 gsap.defaults({force3D:true});
@@ -485,7 +501,7 @@ const segUp=()=>{$('#m1').classList.toggle('on',!S.dbl);$('#m2').classList.toggl
 $('#m1').onclick=()=>{S.dbl=false;sv();segUp()};$('#m2').onclick=()=>{S.dbl=true;sv();segUp()};segUp();
 $('#mpb').onclick=()=>{$('#hint').textContent='🌐 Multiplayer (Supabase) is coming soon'};
 // ---------- Supabase auth · dashboard · friends · matchmaking ----------
-const SB=window.supabase?supabase.createClient('https://pdyczmjltkicsnguvifn.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBkeWN6bWpsdGtpY3NuZ3V2aWZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczOTY2NzIsImV4cCI6MjExMjk3MjY3Mn0.U_1O-qQN7L6wqvzifaG-Ot6uUkVqt-8ffOAPGdtrBvU'):null,ONL=new Set(),avs=n=>{const b=BOTS[(n||0)%BOTS.length];return (b.off?BOTS.find(x=>x.n==='Duke Valentino'):b).img};
+const SB=window.supabase?supabase.createClient('https://pdyczmjltkicsnguvifn.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBkeWN6bWpsdGtpY3NuZ3V2aWZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczOTY2NzIsImV4cCI6MjExMjk3MjY3Mn0.U_1O-qQN7L6wqvzifaG-Ot6uUkVqt-8ffOAPGdtrBvU',{realtime:{params:{eventsPerSecond:30},heartbeatIntervalMs:15000}}):null,ONL=new Set(),avs=n=>{const b=BOTS[(n||0)%BOTS.length];return (b.off?BOTS.find(x=>x.n==='Duke Valentino'):b).img};
 let ME=null,MPS=3,MM=null,SUBS=0;
 function authUI(b){$('#auth').style.display=b?'flex':'none';document.body.classList.toggle('authing',!!b)}
 const note=t=>{const n=$('#nt');n.textContent=t;gsap.killTweensOf(n);gsap.fromTo(n,{opacity:1,y:20},{y:0,duration:.3});gsap.to(n,{opacity:0,delay:2.8,duration:.4})};
@@ -597,16 +613,16 @@ function applySt(r){const n=MG.n;if(r.ver<MG.ver)return;MG.ver=r.ver;MG.t=r.turn
  G.busy=G.turn!==0||!!MG.sel.length||!!MG.snd;ui();if(!MG.snd)toast(G.turn?G.bots[G.turn-1].n+' is thinking…':G.pend?'Counter with 2, 3, Joker or Ace · or eat '+G.pend:G.ask?'Answer the question with '+G.ask:'Your turn · tap a card · tap the deck to pick')}
 function applyG(r){const n=MG.n;if(r.status==='finished'){if(!G.over){G.over=true;clearInterval(MG.iv);$('#bt').style.display='none';gsap.killTweensOf('#vg');gsap.to('#vg',{opacity:0,duration:.3});const w=MG.ps.findIndex(x=>x.user_id===r.winner);win(w<0?1:(w-MG.me+n)%n)}return}applySt(r)}
 const bc=p=>{try{MG.ch.send({type:'broadcast',event:'mv',payload:p})}catch(e){}},retry=r=>r.error&&/not your turn|try again/i.test(r.error);
-async function mpSend(){clearTimeout(MG.qt);$('#qk').style.display='none';const cs=MG.sel;MG.sel=[];if(!cs.length||G.busy)return;G.busy=true;MG.snd=1;G.h[0].forEach(x=>x.el.classList.remove('ok'));
+async function mpSend(){clearTimeout(MG.qt);$('#qk').style.display='none';const cs=MG.sel;MG.sel=[];if(!cs.length||G.busy)return;G.busy=true;MG.snd=1;try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}G.h[0].forEach(x=>x.el.classList.remove('ok'));
  const suit=cs[0].r==='A'?await chooseSuit():undefined,cid=uidTag(),st=mpCalc(cs,suit),cards=cs.map(c=>({id:c.id,r:c.r,s:c.s})),ids=cards.map(c=>c.id),base=MG.ver;
  MG.seen.add(cid);bc({u:ME.id,cid,a:'play',cards,st});const req=fn('play',{gid:MG.gid,ids,suit,cid});   // server validates in parallel; the table updates instantly
  applySt(st);const t=fxT(st.meta);if(t)banner(t,st.meta.pk?'#ff4d6d':'#f5c451');
- const dd=$('#disc');for(const c of cs){G.h[0].splice(G.h[0].indexOf(c),1);c.el.classList.remove('ok','no','sel');G.disc.push(c);go(c.el,dd,{up:true,rot:rnd(24)-12,d:.65});await wait(.1)}
+ const dd=$('#disc');for(const c of cs){G.h[0].splice(G.h[0].indexOf(c),1);c.el.classList.remove('ok','no','sel');G.disc.push(c);go(c.el,dd,{up:true,rot:rnd(24)-12,d:.5});await wait(.04)}
  while(dd.children.length>6)dd.firstChild.remove();fan(hc(0));
  let r=await req;for(let k=0;k<3&&retry(r);k++){await new Promise(x=>setTimeout(x,250));r=await fn('play',{gid:MG.gid,ids,suit,cid})}
  MG.snd=0;
  if(r.error){toast(r.error);for(const c of cs){G.disc.splice(G.disc.indexOf(c),1);G.h[0].push(c);go(c.el,hc(0),{up:true,d:.4})}await wait(.45);fan(hc(0));MG.ver=0;const {data:g}=await SB.from('games').select('*').eq('id',MG.gid).single();applyG(g);return}
- for(const c of r.drawn||[]){mpAdd(c);await wait(.1)}G.busy=G.turn!==0||!!MG.sel.length;ui()}
+ for(const c of r.drawn||[]){mpAdd(c);await wait(.04)}G.busy=G.turn!==0||!!MG.sel.length;ui()}
 async function mpDraw(){if(G.over||G.turn||G.busy)return;MG.sel.forEach(c=>c.el.classList.remove('sel'));MG.sel=[];clearTimeout(MG.qt);$('#qk').style.display='none';G.busy=true;MG.snd=1;
  const n=G.pend||1,cid=uidTag(),st={turn:(MG.t+G.dir+MG.n*2)%MG.n,dir:G.dir,pend:0,ask:null,suit:G.suit,top:G.top,ver:MG.ver+1,dl:new Date(Date.now()+MG.tt*1000).toISOString()};
  MG.seen.add(cid);bc({u:ME.id,cid,a:'draw',n,st});applySt(st);
@@ -616,13 +632,13 @@ async function mpDraw(){if(G.over||G.turn||G.busy)return;MG.sel.forEach(c=>c.el.
  await mpReveal(r.drawn||[],tmp);G.busy=G.turn!==0||!!MG.sel.length;ui()}
 async function mpReveal(cs,tmp){for(let k=0;k<cs.length;k++){const c=cs[k];if(tmp[k]&&tmp[k].el.isConnected){mk(c);tmp[k].el.replaceWith(c.el);G.h[0].push(c);gsap.to(c.el.firstChild,{rotateY:0,duration:T(.3),ease:'power2.out'})}else{await mpAdd(c);await wait(.05)}}tmp.slice(cs.length).forEach(t=>t.el.remove());fan(hc(0));ui()}
 async function mpOpp(p){const k=MG.ps.findIndex(x=>x.user_id===p.u),i=k<0?-1:li(k);if(i<1)return;if(p.st&&!p.pre)applySt(p.st);
- const dd=$('#disc');for(const c of p.cards){const d=G.h[i].pop();if(d&&d.el)d.el.remove();mk(c);hc(i).append(c.el);fan(hc(i));G.disc.push(c);go(c.el,dd,{up:true,rot:rnd(24)-12,d:.65});await wait(.1)}
+ const dd=$('#disc');for(const c of p.cards){const d=G.h[i].pop();if(d&&d.el)d.el.remove();mk(c);hc(i).append(c.el);fan(hc(i));G.disc.push(c);go(c.el,dd,{up:true,rot:rnd(24)-12,d:.5});await wait(.04)}
  while(dd.children.length>6)dd.firstChild.remove();fan(hc(i));const m=p.st?p.st.meta:p.meta,t=fxT(m);if(t)banner(t,m.pk?'#ff4d6d':'#f5c451')}
-async function mpOppDraw(p){const k=MG.ps.findIndex(x=>x.user_id===p.u),i=k<0?-1:li(k);if(i<1)return;if(p.st&&!p.pre)applySt(p.st);for(let q=0;q<(p.n||1);q++){mpDummy(i);await wait(.15)}}
+async function mpOppDraw(p){const k=MG.ps.findIndex(x=>x.user_id===p.u),i=k<0?-1:li(k);if(i<1)return;if(p.st&&!p.pre)applySt(p.st);for(let q=0;q<(p.n||1);q++){mpDummy(i);await wait(.05)}}
 function onBc(p){if(!p||p.u===ME.id||MG.seen.has(p.cid))return;MG.seen.add(p.cid);if(p.st&&MG.ok){applySt(p.st);p.pre=1}mq(()=>p.a==='play'?mpOpp(p):mpOppDraw(p))}
 async function mpMove(m){const p=MG.ps.findIndex(x=>x.user_id===m.user_id),i=p<0?-1:li(p),cid=m.meta&&m.meta.cid,dup=cid&&MG.seen.has(cid);if(cid)MG.seen.add(cid);
  if(!dup){if(m.action==='play'&&i>0)await mpOpp({u:m.user_id,cards:m.cards,meta:m.meta});
-  else if((m.action==='draw'||m.action==='timeout')&&i>0){if(m.action==='timeout')banner('⏰ '+MG.ps[p].username+' ran out of time!','#ff4d6d');for(let k=0;k<(m.meta.n||1);k++){mpDummy(i);await wait(.15)}}}
+  else if((m.action==='draw'||m.action==='timeout')&&i>0){if(m.action==='timeout')banner('⏰ '+MG.ps[p].username+' ran out of time!','#ff4d6d');for(let k=0;k<(m.meta.n||1);k++){mpDummy(i);await wait(.05)}}}
  if(m.action==='timeout'&&i===0){banner('⏰ TIME UP! Cards added','#ff4d6d');await mpSyncHand()}
  if(MG.pn===1)await mpFix();ui()}
 function beep(f){try{const c=VA.ctx||(VA.ctx=new (window.AudioContext||window.webkitAudioContext)()),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=.07;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.12)}catch(e){}}
@@ -811,4 +827,7 @@ async function rmApprove(){const b=$('#rmgo');b.disabled=true;b.textContent='Dea
 function rmOn(q){if(!q)return;if(q.users.includes(ME.id))rmGo(q.gid);else{const l=$('#rml');if(l)l.textContent='The host started a new game without you.';const b=$('#rmgo');if(b)b.style.display='none'}}
 function rmGo(gid){MG.rmGo=1;clearInterval(MG.iv);try{SB.removeChannel(MG.ch)}catch(e){}rmClose();$('#bt').style.display='none';mpEnter(gid)}
 // ---------- /LIVE ROOM ----------
+
+// ---------- mobile resume: sockets sleep in background, so resync on return ----------
+document.addEventListener('visibilitychange',async()=>{if(document.hidden||!MG||!MG.gid||!MG.ok||!G||G.over)return;fn('warm');try{const {data}=await SB.from('games').select('*').eq('id',MG.gid).single();if(data){applyG(data);if(typeof mpSyncHand==='function')mpSyncHand()}}catch(e){}});
 </script></body></html>
